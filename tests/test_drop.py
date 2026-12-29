@@ -8,6 +8,7 @@ from PIL import Image
 
 tk = pytest.importorskip("tkinter")
 
+from pdf_fusion.i18n import t  # noqa: E402
 from pdf_fusion.ui.app import PDFFusionApp  # noqa: E402
 from pdf_fusion.ui.window import MainWindow  # noqa: E402
 
@@ -30,6 +31,15 @@ def test_drop_callbacks_return_the_accepted_action(window):
     assert app.drop_files(event) == "copy"
 
 
+def test_unsupported_drop_reports_count_without_adding_files(window):
+    app = PDFFusionApp(window)
+    event = SimpleNamespace(data="{my note.docx} data.csv", action="copy")
+
+    assert app.drop_files(event) == "copy"
+    assert app.files == []
+    assert app.status_bar.cget("text") == t("status.unsupported", count=2)
+
+
 def test_dropped_files_are_added_in_order_and_unsupported_ones_skipped(window, tmp_path):
     pdf = tmp_path / "my file.pdf"
     doc = pymupdf.open()
@@ -47,3 +57,6 @@ def test_dropped_files_are_added_in_order_and_unsupported_ones_skipped(window, t
 
     assert app.drop_files(SimpleNamespace(data=data, action="copy")) == "copy"
     assert app.files == [pdf.as_posix(), picture.as_posix()]
+    assert app.status_bar.cget("text") == (
+        t("status.dropped", count=2, total=2) + "  |  " + t("status.unsupported", count=1)
+    )
