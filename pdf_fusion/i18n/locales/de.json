@@ -11,6 +11,7 @@
   "status.ready": "Bereit  |  {count} Datei(en)",
   "status.breakdown": "({pdf} PDF, {images} Bild(er))",
   "status.dropped": "{count} Datei(en) per Drag & Drop hinzugefügt  |  {total} gesamt",
+  "status.unsupported": "{count} Datei(en) nicht unterstützt",
   "status.added": "{count} Datei(en) hinzugefügt  |  {total} gesamt",
   "status.cleared": "Alle Dateien entfernt  |  0 Datei(en)",
   "status.pasted": "Bild aus der Zwischenablage hinzugefügt  |  {total} Datei(en)",

@@ -230,12 +230,15 @@ class PDFFusionApp:
                 self.files.append(file_path)
                 added_count += 1
 
-        if added_count > 0:
+        messages = []
+        if added_count:
             self.update_thumbnails()
-            total_files = len(self.files)
-            self.status_bar.configure(
-                text=t("status.dropped", count=added_count, total=total_files)
-            )
+            messages.append(t("status.dropped", count=added_count, total=len(self.files)))
+        rejected = len(dropped_files) - added_count
+        if rejected:
+            messages.append(t("status.unsupported", count=rejected))
+        if messages:
+            self.status_bar.configure(text="  |  ".join(messages))
         return event.action
 
     def add_files(self) -> None:

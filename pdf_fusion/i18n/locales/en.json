@@ -11,6 +11,7 @@
   "status.ready": "Ready  |  {count} file(s)",
   "status.breakdown": "({pdf} PDF, {images} image(s))",
   "status.dropped": "{count} file(s) added by drag & drop  |  {total} total",
+  "status.unsupported": "{count} unsupported file(s) skipped",
   "status.added": "{count} file(s) added  |  {total} total",
   "status.cleared": "All files removed  |  0 file(s)",
   "status.pasted": "Image pasted from clipboard  |  {total} file(s)",
